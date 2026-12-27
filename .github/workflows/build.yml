@@ -28,7 +28,9 @@ jobs:
         run: xcodebuild -version
 
       - name: install ldid
-        run: brew install ldid
+        run: |
+          brew unlink openssl@1.1 >/dev/null 2>&1 || true
+          brew install ldid
 
       - name: build
         run: |
