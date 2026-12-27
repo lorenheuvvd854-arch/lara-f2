@@ -271,6 +271,9 @@ class Logger: ObservableObject {
         if trimmed.isEmpty {
             return true
         }
+        if trimmed.hasPrefix("[libkrw]") {
+            return false
+        }
         if isgarbageline(trimmed) {
             return true
         }
