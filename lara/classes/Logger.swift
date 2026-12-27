@@ -314,7 +314,7 @@ class Logger: ObservableObject {
         
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        let separator = "lara started: \(formatter.string(from: Date())) [diag=clone-v2 build=28]"
+        let separator = "lara started: \(formatter.string(from: Date())) [diag=clone-v3 build=29]"
         self.logs = [separator]
         self.lastwasdivider = true
         
