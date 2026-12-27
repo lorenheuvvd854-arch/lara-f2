@@ -29,8 +29,18 @@ jobs:
 
       - name: install ldid
         run: |
-          brew unlink openssl@1.1 >/dev/null 2>&1 || true
-          brew install ldid
+          ARCH=$(uname -m)
+          if [ "$ARCH" = "x86_64" ]; then
+            BIN=ldid_macosx_x86_64
+          else
+            BIN=ldid_macosx_arm64
+          fi
+          curl -fsSL -o "$RUNNER_TEMP/ldid" \
+            "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/$BIN"
+          chmod +x "$RUNNER_TEMP/ldid"
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          ldid -h >/dev/null 2>&1 || true
+          command -v ldid
 
       - name: build
         run: |
