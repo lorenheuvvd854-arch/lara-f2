@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-26
+    runs-on: macos-15-intel
 
     steps:
       - name: checkout
@@ -28,7 +28,9 @@ jobs:
         run: xcodebuild -version
 
       - name: install ldid
-        run: brew install ldid
+        run: |
+          brew unlink openssl@1.1 >/dev/null 2>&1 || true
+          brew install ldid
 
       - name: build
         run: |
