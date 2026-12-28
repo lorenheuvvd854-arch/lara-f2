@@ -271,6 +271,9 @@ class Logger: ObservableObject {
         if trimmed.isEmpty {
             return true
         }
+        if trimmed.hasPrefix("[libkrw]") {
+            return false
+        }
         if isgarbageline(trimmed) {
             return true
         }
@@ -311,7 +314,7 @@ class Logger: ObservableObject {
         
         let formatter = DateFormatter()
         formatter.dateFormat = "yyyy-MM-dd HH:mm:ss"
-        let separator = "lara started: \(formatter.string(from: Date()))"
+        let separator = "lara started: \(formatter.string(from: Date())) [diag=read-dump build=35]"
         self.logs = [separator]
         self.lastwasdivider = true
         
