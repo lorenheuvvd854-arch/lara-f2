@@ -39,6 +39,7 @@ jobs:
             "https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/$BIN"
           chmod +x "$RUNNER_TEMP/ldid"
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP:$PATH"
           ldid -h >/dev/null 2>&1 || true
           command -v ldid
 
